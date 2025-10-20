@@ -37,7 +37,7 @@ const getBookByAuthor = async (author) => {
 const getBookByTitle = async (title) => {
   try {
     const book = await axios.get(`${BASE_URL}/title/${title}`)
-    return book
+    return book.data
   } catch (error) {
     console.error('Error fetching book by title:', error)
     throw error
@@ -62,12 +62,7 @@ async function runAsyncTasks() {
     const booksTitle = await getBookByTitle("Fairy tales");
     console.log("Books titled 'Fairy tales':", booksTitle);
 
-    // Example of handling an error (Task 11 failure)
-    console.log("\n--- Task 11: Search by ISBN (Failure) ---");
-    await getBookByISBN(99);
-
   } catch (error) {
-    // This catches errors re-thrown by the individual functions (e.g., 404 Not Found)
     console.error("An API call failed in runAsyncTasks.");
   }
 }

@@ -11,7 +11,7 @@ const isValid = (username) => {
 
 const authenticatedUser = (username, password) => { //returns boolean
   const matchedUser = users.find(user => user.username === username)
-  if (matchedUser.length) {
+  if (matchedUser) {
     return matchedUser.password === password
   }
   return false
@@ -46,7 +46,7 @@ regd_users.put('/auth/review/:isbn', (req, res) => {
     return res.status(400).json({message: 'Review is required.'})
   }
 
-  if (books[isbn]) {
+  if (!books[isbn]) {
     return res.status(404).json({message: 'Book not found'})
   } else {
     books[isbn].reviews[username] = review
@@ -54,7 +54,7 @@ regd_users.put('/auth/review/:isbn', (req, res) => {
   }
 })
 
-regd_users.delete('auth/review/:isbn', (req, res) => {
+regd_users.delete('/auth/review/:isbn', (req, res) => {
   const isbn = req.params.isbn
   const username = req.session.authorization.username
 
